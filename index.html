@@ -1,375 +1,786 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="style.css">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
-    <title>Portfólio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italo Willian | Analista de Suporte e Desenvolvimento de Sistemas</title>
+<meta name="description" content="Portfólio de Italo Willian: analista de suporte em ambiente hospitalar, estudante de Análise e Desenvolvimento de Sistemas na PUC Minas e combatente de montanha pelo Exército Brasileiro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #EEF1EC;
+    --papel-2: #E2E7E0;
+    --grafite: #1F2A30;
+    --grafite-2: #4A565C;
+    --floresta: #2F4A3A;
+    --curva: #9C7A4F;
+    --agua: #2F6585;
+    --neve: #FFFFFF;
+    --medida: 68ch;
+    --raio: 6px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--grafite);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-variation-settings: "wdth" 100;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--agua); text-underline-offset: 3px; }
+  a:hover { color: var(--floresta); }
+  :focus-visible { outline: 3px solid var(--agua); outline-offset: 3px; border-radius: 2px; }
+
+  .faixa { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+  /* ---------- navegação ---------- */
+  .topo {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--papel) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--papel-2);
+  }
+  .topo .faixa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; }
+  .marca { font-weight: 800; font-variation-settings: "wdth" 125; text-decoration: none; color: var(--grafite); letter-spacing: -.01em; }
+  .menu { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+  .menu a { color: var(--grafite-2); text-decoration: none; }
+  .menu a:hover { color: var(--grafite); text-decoration: underline; }
+
+  /* ---------- abertura ---------- */
+  .abertura { position: relative; overflow: hidden; padding: 5.5rem 0 4.5rem; }
+  .relevo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .relevo path { fill: none; stroke: var(--curva); stroke-width: 1; opacity: .45; }
+  .relevo path.mestra { stroke-width: 1.8; opacity: .7; }
+  .abertura .faixa { position: relative; display: grid; grid-template-columns: 1.35fr .85fr; gap: 3rem; align-items: end; }
+  .nome {
+    margin: 0;
+    font-size: clamp(3rem, 8.5vw, 7rem);
+    line-height: .92;
+    font-weight: 850;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -.02em;
+  }
+  .nome span { display: block; font-weight: 300; font-variation-settings: "wdth" 62; letter-spacing: 0; color: var(--floresta); }
+  .resumo { max-width: 46ch; font-size: 1.2rem; margin: 1.6rem 0 2rem; color: var(--grafite-2); }
+  .acoes { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .botao {
+    display: inline-block; padding: .8rem 1.3rem; border-radius: var(--raio);
+    font-weight: 650; text-decoration: none; border: 2px solid var(--floresta);
+  }
+  .botao.cheio { background: var(--floresta); color: var(--neve); }
+  .botao.cheio:hover { background: var(--grafite); border-color: var(--grafite); color: var(--neve); }
+  .botao.vazado { color: var(--floresta); }
+  .botao.vazado:hover { background: var(--floresta); color: var(--neve); }
+
+  .retrato { position: relative; }
+  .retrato img, .retrato .vazio { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: var(--raio); }
+  .marco {
+    position: absolute; left: -1.2rem; bottom: 1.4rem;
+    background: var(--neve); padding: .7rem 1rem; border-radius: var(--raio);
+    border-left: 4px solid var(--curva); font-size: .9rem; line-height: 1.35; max-width: 15rem;
+    box-shadow: 0 8px 24px rgba(31, 42, 48, .12);
+  }
+  .marco strong { display: block; font-variation-settings: "wdth" 112; }
+
+  /* ---------- seções ---------- */
+  section { padding: 5rem 0; }
+  .titulo {
+    font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; margin: 0 0 1rem;
+    font-weight: 800; font-variation-settings: "wdth" 118; letter-spacing: -.015em;
+  }
+  .intro { max-width: var(--medida); color: var(--grafite-2); margin: 0 0 2.8rem; font-size: 1.1rem; }
+
+  /* ---------- trajetória (subida) ---------- */
+  .trajetoria { background: var(--neve); }
+  .subida { list-style: none; margin: 0; padding: 0; position: relative; }
+  .subida::before {
+    content: ""; position: absolute; left: 6.2rem; top: .6rem; bottom: .6rem;
+    border-left: 2px dashed var(--curva);
+  }
+  .subida li { display: grid; grid-template-columns: 5rem 1fr; gap: 2.4rem; padding: 0 0 2.4rem; position: relative; }
+  .subida li:last-child { padding-bottom: 0; }
+  .subida li::after {
+    content: ""; position: absolute; left: calc(6.2rem - 7px); top: .45rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--neve); border: 3px solid var(--floresta);
+  }
+  .subida li.cume::after { background: var(--curva); border-color: var(--curva); width: 16px; height: 16px; left: calc(6.2rem - 9px); top: .35rem; }
+  .ano { font-weight: 800; font-variation-settings: "wdth" 75; font-size: 1.35rem; color: var(--floresta); text-align: right; }
+  .subida h3 { margin: 0; font-size: 1.2rem; font-variation-settings: "wdth" 110; }
+  .subida .onde { margin: .1rem 0 .5rem; color: var(--curva); font-weight: 600; font-size: .95rem; }
+  .subida p { margin: 0; max-width: var(--medida); color: var(--grafite-2); }
+
+  /* ---------- hoje ---------- */
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+  .lista-tarefas { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  .lista-tarefas li { padding-left: 1.4rem; position: relative; }
+  .lista-tarefas li::before { content: ""; position: absolute; left: 0; top: .62rem; width: .6rem; height: 2px; background: var(--curva); }
+  .lista-tarefas strong { font-variation-settings: "wdth" 108; }
+  figure { margin: 0; }
+  figure img, figure .vazio { border-radius: var(--raio); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { font-size: .88rem; color: var(--grafite-2); margin-top: .6rem; }
+
+  /* ---------- projetos ---------- */
+  .projetos { background: var(--floresta); color: var(--papel); }
+  .projetos .titulo { color: var(--neve); }
+  .projetos .intro { color: #C9D3CB; }
+  .projetos a { color: #BFE0F2; }
+  .destaque { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 4rem; }
+  .destaque h3 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: 0 0 .3rem; font-weight: 850; font-variation-settings: "wdth" 120; color: var(--neve); }
+  .em-uso { display: inline-block; font-size: .9rem; font-weight: 650; color: var(--grafite); background: #D9C29A; padding: .2rem .65rem; border-radius: 99px; margin-bottom: 1rem; }
+  .destaque p { margin: 0 0 1rem; max-width: 56ch; }
+  .tecnologias { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: 1rem 0 1.2rem; }
+  .tecnologias li { font-size: .85rem; padding: .2rem .6rem; border: 1px solid rgba(238, 241, 236, .4); border-radius: 4px; }
+  .outros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; border-top: 1px solid rgba(238, 241, 236, .25); padding-top: 3rem; }
+  .outros h3 { margin: 1rem 0 .3rem; font-size: 1.35rem; font-variation-settings: "wdth" 112; color: var(--neve); }
+  .outros p { margin: 0; }
+  .outros figure img, .outros figure .vazio { aspect-ratio: 16 / 9; }
+
+  .recursos { margin: 0 0 1rem; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .98rem; color: #DCE4DD; max-width: 56ch; }
+  .recursos li::marker { color: #D9C29A; }
+  .nota { font-size: .85rem; color: #C9D3CB; }
+  @media (max-width: 1100px) and (min-width: 861px) { .outros { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- montanha ---------- */
+  .montanha .duas { grid-template-columns: .9fr 1.1fr; align-items: center; }
+  .montanha figure img, .montanha figure .vazio { aspect-ratio: 4 / 5; }
+  .citacao {
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.25; font-weight: 300;
+    font-variation-settings: "wdth" 90; margin: 0 0 1.6rem; color: var(--floresta);
+  }
+  .fatos { display: grid; gap: 1rem; margin: 0; }
+  .fatos div { border-left: 3px solid var(--curva); padding-left: 1rem; }
+  .fatos dt { font-weight: 700; font-variation-settings: "wdth" 108; }
+  .fatos dd { margin: 0; color: var(--grafite-2); }
+
+  /* ---------- competências e formação ---------- */
+  .base { background: var(--neve); }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .tres h3 { margin: 0 0 .8rem; font-size: 1.15rem; font-variation-settings: "wdth" 112; padding-bottom: .5rem; border-bottom: 2px solid var(--curva); }
+  .tres ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; color: var(--grafite-2); }
+  .formacao { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 4rem; }
+  .formacao h3 { margin: 0 0 1rem; font-size: 1.4rem; font-variation-settings: "wdth" 115; }
+  .item-form { margin-bottom: 1.2rem; }
+  .item-form strong { display: block; font-variation-settings: "wdth" 106; }
+  .item-form span { color: var(--grafite-2); font-size: .95rem; }
+
+  /* ---------- contato ---------- */
+  .contato { padding: 5rem 0 3rem; }
+  .contato .titulo { max-width: 18ch; }
+  .canais { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+  footer { padding: 2rem 0 3rem; color: var(--grafite-2); font-size: .9rem; border-top: 1px solid var(--papel-2); }
+
+  /* ---------- foto que ainda não foi enviada ---------- */
+  .vazio {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 1.5rem; font-size: .9rem; color: var(--grafite-2);
+    background: repeating-linear-gradient(135deg, var(--papel-2) 0 10px, var(--papel) 10px 20px);
+    border: 1px dashed var(--curva);
+  }
+  .projetos .vazio { color: #C9D3CB; background: repeating-linear-gradient(135deg, #2A4334 0 10px, #33513F 10px 20px); border-color: #D9C29A; }
+
+  /* ---------- animação: as curvas de nível se desenham ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .relevo path { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: desenhar 2.4s ease-out forwards; animation-delay: var(--atraso); }
+    @keyframes desenhar { to { stroke-dashoffset: 0; } }
+  }
+
+  /* ---------- responsivo ---------- */
+  @media (max-width: 860px) {
+    .menu { display: none; }
+    .abertura { padding-top: 3.5rem; }
+    .abertura .faixa, .duas, .montanha .duas, .destaque, .outros, .formacao { grid-template-columns: 1fr; gap: 2.2rem; }
+    .retrato { max-width: 340px; }
+    .marco { left: .8rem; }
+    .tres { grid-template-columns: 1fr; gap: 2rem; }
+    .subida::before { left: 4.2rem; }
+    .subida li { grid-template-columns: 3.2rem 1fr; gap: 2rem; }
+    .subida li::after { left: calc(4.2rem - 7px); }
+    .subida li.cume::after { left: calc(4.2rem - 9px); }
+    .ano { font-size: 1.1rem; }
+  }
+
+  /* ================= MOVIMENTO E INTERAÇÃO (v2) ================= */
+  :root { --suave: cubic-bezier(.22, .61, .36, 1); }
+
+  /* menu: sombra ao rolar e seção ativa sublinhada */
+  .topo { transition: box-shadow .3s var(--suave), background .3s var(--suave); }
+  .topo.rolou { box-shadow: 0 6px 24px rgba(31, 42, 48, .08); }
+  .menu a { position: relative; transition: color .2s var(--suave); }
+  .menu a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+    background: var(--curva); transform: scaleX(0); transform-origin: left;
+    transition: transform .35s var(--suave);
+  }
+  .menu a:hover { text-decoration: none; }
+  .menu a:hover::after, .menu a.ativo::after { transform: scaleX(1); }
+  .menu a.ativo { color: var(--grafite); }
+
+  /* botões */
+  .botao { transition: background .25s var(--suave), color .25s var(--suave), border-color .25s var(--suave), transform .25s var(--suave), box-shadow .25s var(--suave); }
+  .botao:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(47, 74, 58, .22); }
+  .botao:active { transform: translateY(0); box-shadow: none; }
+
+  /* altímetro: mostra onde você está na página */
+  .altimetro {
+    position: fixed; right: 1.4rem; top: 50%; transform: translateY(-50%); z-index: 9;
+    display: flex; align-items: center; gap: .7rem; pointer-events: none;
+  }
+  .altimetro .trilho { position: relative; width: 2px; height: 220px; background: repeating-linear-gradient(to bottom, var(--curva) 0 5px, transparent 5px 10px); opacity: .6; }
+  .altimetro .preenchido { position: absolute; left: 0; bottom: 0; width: 2px; height: 0; background: var(--floresta); }
+  .altimetro .ponto {
+    position: absolute; left: 50%; bottom: 0; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--curva); border: 2px solid var(--neve); transform: translate(-50%, 50%);
+    box-shadow: 0 0 0 4px rgba(156, 122, 79, .2);
+  }
+  .altimetro .rotulo {
+    font-size: .8rem; font-weight: 650; font-variation-settings: "wdth" 80; color: var(--floresta);
+    background: var(--neve); padding: .25rem .55rem; border-radius: 4px; white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(31, 42, 48, .1); order: -1;
+    transition: opacity .3s var(--suave);
+  }
+
+  /* trajetória: a trilha se preenche e cada marco acende ao ser alcançado */
+  .subida .progresso {
+    position: absolute; left: calc(6.2rem - 1px); top: .6rem; width: 2px; height: 0;
+    background: var(--floresta); transition: height .15s linear;
+  }
+  .subida li::after { transition: background .4s var(--suave), border-color .4s var(--suave), transform .4s var(--suave); }
+  .subida li.alcancado::after { background: var(--floresta); transform: scale(1.15); }
+  .subida li.cume.alcancado::after { background: var(--curva); box-shadow: 0 0 0 6px rgba(156, 122, 79, .25); }
+
+  /* "em uso": ponto que pulsa como um sistema no ar */
+  .em-uso { display: inline-flex; align-items: center; gap: .45rem; }
+  .em-uso::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2E8B57;
+    box-shadow: 0 0 0 0 rgba(46, 139, 87, .6);
+  }
+
+  /* imagens dos projetos e fotos */
+  figure { overflow: hidden; border-radius: var(--raio); }
+  figure img { transition: transform .7s var(--suave), filter .7s var(--suave); }
+  figure:hover img { transform: scale(1.035); }
+  .outros article, .destaque { transition: transform .35s var(--suave); }
+  .tecnologias li { transition: background .2s var(--suave), color .2s var(--suave); }
+  .tecnologias li:hover { background: rgba(238, 241, 236, .14); }
+
+  /* competências: linha que cresce ao passar o mouse na coluna */
+  .tres h3 { position: relative; border-bottom-color: var(--papel-2); }
+  .tres h3::after {
+    content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 40%;
+    background: var(--curva); transition: width .5s var(--suave);
+  }
+  .tres > div:hover h3::after { width: 100%; }
+  .tres li { transition: transform .2s var(--suave), color .2s var(--suave); }
+  .tres li:hover { transform: translateX(4px); color: var(--grafite); }
+
+  /* fatos do Exército */
+  .fatos div { transition: border-color .3s var(--suave), transform .3s var(--suave); }
+  .fatos div:hover { border-color: var(--floresta); transform: translateX(4px); }
+
+  /* entrada da abertura: um único momento coordenado */
+  @media (prefers-reduced-motion: no-preference) {
+    .nome, .resumo, .acoes, .retrato { opacity: 0; transform: translateY(14px); animation: chegar .9s var(--suave) forwards; }
+    .nome { animation-delay: .15s; }
+    .resumo { animation-delay: .45s; }
+    .acoes { animation-delay: .65s; }
+    .retrato { animation-delay: .55s; }
+    @keyframes chegar { to { opacity: 1; transform: none; } }
+    .em-uso::before { animation: pulso 2.2s ease-out infinite; }
+    @keyframes pulso { 70% { box-shadow: 0 0 0 9px rgba(46, 139, 87, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0); } }
+    .relevo { transition: transform 1.2s var(--suave); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+  }
+
+  section { scroll-margin-top: 64px; }
+  @media (max-width: 1260px) { .altimetro { display: none; } }
+  @media (max-width: 860px) {
+    .altimetro { display: none; }
+    .subida .progresso { left: calc(4.2rem - 1px); }
+  }
+
+  /* ================= FOTOS E CARROSSEL (v4) ================= */
+  .foto-dupla { position: relative; }
+  .foto-dupla .detalhe {
+    position: absolute; right: -1.6rem; bottom: 3.2rem; width: 42%;
+    aspect-ratio: 1; object-fit: cover; border-radius: var(--raio);
+    border: 6px solid var(--papel); box-shadow: 0 14px 34px rgba(31, 42, 48, .25);
+    transition: transform .5s var(--suave);
+  }
+  .foto-dupla .detalhe.vazio { position: absolute; }
+  .foto-dupla:hover .detalhe { transform: rotate(-2deg) translateY(-4px); }
+  .miniatura {
+    width: 130px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio);
+    margin-top: .9rem; box-shadow: 0 8px 20px rgba(31, 42, 48, .15);
+  }
+
+  .carrossel { position: relative; }
+  .trilho-c {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    border-radius: var(--raio); scrollbar-width: none; outline-offset: 4px;
+  }
+  .trilho-c::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; border-radius: 0; }
+  .carrossel .slide img, .carrossel .slide .vazio { aspect-ratio: 16 / 10; object-fit: contain; background: #E9EEF0; }
+  .carrossel .slide .vazio { background: repeating-linear-gradient(135deg, #2A4334 0 10px, #33513F 10px 20px); }
+  .slide figcaption { color: #C9D3CB; font-size: .85rem; margin-top: .55rem; }
+  .controles { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .6rem; }
+  .controles button.ant, .controles button.prox {
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.4rem; line-height: 1;
+    border: 1px solid rgba(238, 241, 236, .45); background: transparent; color: var(--neve);
+    transition: background .25s var(--suave), transform .25s var(--suave);
+  }
+  .controles button.ant:hover, .controles button.prox:hover { background: rgba(238, 241, 236, .14); transform: scale(1.06); }
+  .controles button:disabled { opacity: .35; cursor: default; transform: none; }
+  .pontos { display: flex; gap: .45rem; }
+  .pontos button {
+    width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
+    background: rgba(238, 241, 236, .35); transition: width .35s var(--suave), background .35s var(--suave);
+  }
+  .pontos button[aria-current="true"] { width: 24px; background: #D9C29A; }
+  @media (prefers-reduced-motion: reduce) { .trilho-c { scroll-behavior: auto; } }
+  @media (max-width: 860px) { .foto-dupla .detalhe { right: .8rem; bottom: 3.6rem; width: 38%; } }
+</style>
 </head>
 <body>
-    <div class="navbar">
-        <div class="max-width">
-            <div class="logo"><a href="#">Port<span>fólio</span></a></div>
-            <ul class="menu">
-                <li><a href="#home">Inicio</a></li>
-                <li><a href="#about">sobre</a></li>
-                <li><a href="#skills">Especialidade</a></li>
-                <li><a href="#cursos">Cursos Complementares</a></li>
-                <li><a href="#desenvolvimento">desenvolvimento</a></li>
-            </ul>
+
+<header class="topo">
+  <nav class="faixa" aria-label="Seções do portfólio">
+    <a class="marca" href="#inicio">Italo Willian</a>
+    <ul class="menu">
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#hoje">O que faço hoje</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#montanha">Exército</a></li>
+      <li><a href="#base">Competências</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="altimetro" aria-hidden="true">
+  <span class="rotulo" id="alt-rotulo">Início</span>
+  <div class="trilho"><span class="preenchido" id="alt-preenchido"></span><span class="ponto" id="alt-ponto"></span></div>
+</div>
+
+<main>
+  <!-- ABERTURA -->
+  <section class="abertura" id="inicio">
+    <svg class="relevo" id="relevo" aria-hidden="true"></svg>
+    <div class="faixa">
+      <div>
+        <h1 class="nome">Italo Willian <span>Marques Resende</span></h1>
+        <p class="resumo">Analista de suporte em ambiente hospitalar, estudante de Análise e Desenvolvimento de Sistemas na PUC Minas e combatente de montanha pelo Exército Brasileiro. Resolvo problemas de infraestrutura no dia a dia e construo sistemas que facilitam esse trabalho.</p>
+        <div class="acoes">
+          <a class="botao cheio" href="#projetos">Ver projetos</a>
+          <a class="botao vazado" href="Curriculo_Italo_Resende.pdf" download>Baixar currículo</a>
+          <a class="botao vazado" href="https://www.linkedin.com/in/italo-willian-414795224/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
+      </div>
+      <div class="retrato">
+        <img src="img/foto.jpg" alt="Foto de Italo Willian" data-vazio="Sua foto: img/foto.jpg">
+        <p class="marco"><strong>Belo Horizonte, MG</strong>Aberto a vagas de analista de sistemas, analista de suporte e desenvolvedor júnior.</p>
+      </div>
     </div>
+  </section>
 
-    <!--home.inicio-->
-    <section class="home" id="home" data-aos="fade-right">
-        <div class="max-width">
-            <div class="home-content">
-                <div class="text-1">Ola, meu nome é</div>
-                <div class="text-2">Italo Willian</div>
-                <div class="text-3">eu sou <span>Desenvolvedor</span></div>
-                <a href="https://www.linkedin.com/in/italo-willian-414795224/">Contratar-me</a>
-            </div>
-            <div class="imagemlo">
-                <img src="img/astronauta.png">
-            </div>
-
-            <div class="redes">
-                <div class="git">
-                    <a href="https://github.com/italowillian?tab=repositories"><ion-icon name="logo-github"></ion-icon></a>
-                </div>
-                <div class="linke">
-                    <a href="https://www.linkedin.com/in/italo-willian-414795224/"><ion-icon name="logo-linkedin"></ion-icon></a>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!--sessão-sobre-->
-    <section class="about" id="about" data-aos="fade-up">
-        <div class="max-width">
-            <h2 class="title">Sobre</h2>
-            <div class="about-content">
-                <div class="column left">
-                    <img src="img/foto.png">
-                </div>
-                <div class="column right">
-                    <div class="text">Eu sou Italo e sou <span>Desenvolvedor</span></div>
-                    <p>Profissional apaixonado por Tecnologia com expertise em administração de sistemas, desenvolvimento de software e resolução de desafios complexos. Habilidades avançadas em programação, incluindo HTML5, CSS, JavaScript, Python e Java. Experiência no Exército Brasileiro fortaleceu disciplina, liderança e trabalho em equipe. Comprometido com a inovação, busca aplicar atualizações e tendências estrategicamente. Interessado em contribuir para um ambiente que valoriza excelência tecnológica, resolução de problemas e crescimento contínuo. Busca oportunidades desafiadoras para impulsionar eficiência e inovação.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!--sessão Objetivos-->
-    <section class="services" id="services" data-aos="fade-up">
-        <div class="max-width">
-            <h2 class="title">Um pouco</h2>
-            <div class="serv-content">
-                <div class="card">
-                    <div class="box">
-                        <ion-icon name="medal-outline"></ion-icon>
-                        <div class="text">Conquista</div>
-                        <p>Curso técnico em desenvolvimento de sistemas.
-                            Curso de programação web pelo CEFET.
-                            Atualmente cursando inglês.
-                            Experiência no Exército Brasileiro. </p>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="box">
-                        <ion-icon name="trending-up-outline"></ion-icon>
-                        <div class="text">Qualidades</div>
-                        <p> 
-                            Facilidade de aprendizagem e vontade constante de crescimento profissional.
-                            Experiência em liderança, trabalho em equipe, disciplina e determinação adquiridas durante o serviço militar.</p>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="box">
-                        <ion-icon name="code-outline"></ion-icon>
-                        <div class="text">Objetivo</div>
-                        <p>Busco uma oportunidade na área de TI onde eu possa aplicar minhas habilidades. Meu objetivo é contribuir para projetos inovadores,
-                             com soluções eficientes para alcançar os objetivos das empresas</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Habilidades -->
-
-    <section class="skills" id="skills" data-aos="fade-up">
-        <div class="max-width">
-            <h2 class="title">Especialidades</h2>
-            <div class="skills-content">
-                <div class="column left">
-                    <div class="text">Minhas habilidades criativas e experiencias</div>
-                    <p>
-                        Programação: Possuo habilidades em HTML5, CSS, Java, JavaScript e Python, o que me permite desenvolver aplicações web e sistemas utilizando diversas tecnologias e frameworks.
-<br><br>
-Banco de Dados: Experiência com MySQL, permitindo-me criar e gerenciar bancos de dados relacionais para armazenar e manipular informações de forma eficiente.
-<br><br>
-Ferramentas de Visualização de Dados: Conhecimento básico em Power BI, o que me permite criar visualizações simples de dados para análise e tomada de decisões.
-<br><br>
-Microsoft Office: Familiaridade básica com o pacote Office, incluindo Word, Excel e PowerPoint, para realizar tarefas administrativas e produzir documentos profissionais.
-<br><br>
-Idioma: Em processo de aprendizado do inglês, o que me permitirá comunicar e colaborar de forma mais eficaz em ambientes multiculturais.
-<br><br>
-Educação: Atualmente cursando faculdade na área de TI, o que me proporciona uma base teórica sólida para complementar minhas habilidades práticas e me manter atualizado com as tendências e avanços do setor.
-                    </p>
-                </div>
-                <div class="column right">
-                    <div class="bars">
-                        <div class="info">
-                            <span>HTML</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="line html"></div>
-                    </div>
-                    <div class="bars">
-                        <div class="info">
-                            <span>CSS</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="line css"></div>
-                    </div> 
-                    <div class="bars">
-                        <div class="info">
-                            <span>JavaScript</span>
-                            <span>50%</span>
-                        </div>
-                        <div class="line js"></div>
-                    </div> 
-                    <div class="bars">
-                        <div class="info">
-                            <span>Python</span>
-                            <span>47%</span>
-                        </div>
-                        <div class="line python"></div>
-                    </div>
-                    <div class="bars">
-                        <div class="info">
-                            <span>Mysql</span>
-                            <span>50%</span>
-                        </div>
-                        <div class="line mysql"></div>
-                    </div>                  
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!--sessão Cursos-->
-    <section class="services" id="cursos" data-aos="fade-up">
-        <div class="max-width">
-            <h2 class="title2">Cursos</h2>
-            <div class="serv-content">
-                <div class="card2">
-                    <div class="box2">
-                        <ion-icon name="code-outline"></ion-icon>
-                        <div class="text">Desenvolvimento de Sistemas-SENAI</div>
-                        <p>Inicio:10/2021 <br>
-                            Termino: 09/2023 <br> <br>
-                            Atualmente estou cursando o Desenvolvimento de Sistemas no SENAI CTTI. Onde estamos aprendendo agora sobre Frond-End
-                        </p>
-                    </div>
-                </div>
-
-                <div class="card2">
-                    <div class="box2">
-                        <ion-icon name="code-download-outline"></ion-icon>
-                        <div class="text">Programação-Web-CEFET (Enxurrada de bits)</div>
-                        <p>Inicio: 08/2021 <br>
-                            Termino: 12/2021 <br> <br>
-                            
-                            Nesse curso fizeram uma introdução no desenvolvimento web (Front-End). HTML, CSS e Javascript.
-                         </p>
-                    </div>
-                </div>
-
-                <div class="card2">
-                    <div class="box2">
-                        <ion-icon name="code-working-outline"></ion-icon>
-                        <div class="text">Informática Básica-CEBRAC</div>
-                        <p> Inicio: 11/2019 <br>
-                            Termino: 11/2019 <br> <br>
-                            Foi o primeiro curso onde ensinaram o basico sobre hardwares, softwares e introduziram um conteúdo sobre pacote office.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Disciplina -->
-
-  <!--  <section class="disciplina" id="disciplina" data-aos="fade-up">
-        <div class="max-width">
-            <h2 class="title">Disciplina</h2>
-        </div>
-        <div class="logoDi">
-            <img src="img/logo.png">
-        </div>
-    <div class="tudoslide">
-        <div class="swiper mySwiper container">
-            <div class="swiper-wrapper content">
-                <div class="swiper-slide card4">
-                    <div class="card-content">
-                        <div class="image">
-                            <h1>Projeto 01</h1>
-                            <img src="img/projeto-06.png">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide card4">
-                    <div class="card-content">
-                        <div class="image">
-                            <h1>Projeto 02</h1>
-                            <img src="img/projeto-05.png">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide card4">
-                    <div class="card-content">
-                        <div class="image">
-                            <h1>Projeto 03</h1>
-                            <img src="img/projeto-03.png">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide card4">
-                    <div class="card4-content">
-                        <div class="image">
-                            <h1>Projeto 04</h1>
-                            <img src="img/projeto-04.png">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide card4">
-                    <div class="card-content">
-                        <div class="image">
-                            <h1>Projeto 05</h1>
-                            <img src="img/projeto-02.png">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="swiper-slide card4">
-                    <div class="card-content">
-                        <div class="image">
-                            <h1>Projeto 06</h1>
-                            <img src="img/Projeto-01.png">
-                        </div>
-                    </div>
-                </div>
-
-                
-            </div>
-        </div>
-
-
-        <div class="swiper-pagination"></div>
+  <!-- TRAJETÓRIA -->
+  <section class="trajetoria" id="trajetoria">
+    <div class="faixa">
+      <h2 class="titulo">A subida até aqui</h2>
+      <p class="intro">Cada etapa somou uma camada: a base técnica no SENAI, a disciplina no Exército, o suporte em hospitais e, agora, a faculdade e o desenvolvimento de sistemas.</p>
+      <ol class="subida">
+        <span class="progresso" aria-hidden="true"></span>
+        <li>
+          <span class="ano">2021</span>
+          <div>
+            <h3>Técnico em Desenvolvimento de Sistemas</h3>
+            <p class="onde">SENAI CTTI</p>
+            <p>Lógica de programação, banco de dados, desenvolvimento web e projetos em equipe. No mesmo ano, curso de Programação Web no CEFET-MG.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ano">2023</span>
+          <div>
+            <h3>Soldado e combatente de montanha</h3>
+            <p class="onde">Exército Brasileiro</p>
+            <p>Formação em Operações de Montanha e condecoração com Honra ao Mérito por conduta exemplar e destaque operacional.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ano">2025</span>
+          <div>
+            <h3>Estagiário em Análise e Desenvolvimento de Sistemas</h3>
+            <p class="onde">IPSEMG, Hospital Governador Israel Pinheiro</p>
+            <p>Atendimento a usuários por chamados, com triagem, diagnóstico e resolução de problemas de sistemas, redes e VPN.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ano">2025</span>
+          <div>
+            <h3>Analista de Suporte</h3>
+            <p class="onde">Lanlink Informática, setor hospitalar</p>
+            <p>Suporte a um hospital em funcionamento 24 horas, com infraestrutura, sistema MV e o desenvolvimento do InventaTI.</p>
+          </div>
+        </li>
+        <li class="cume">
+          <span class="ano">2027</span>
+          <div>
+            <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+            <p class="onde">PUC Minas, conclusão prevista em junho</p>
+            <p>Em curso desde 2025, com foco em back-end com C# e .NET, banco de dados e desenvolvimento web e mobile.</p>
+          </div>
+        </li>
+      </ol>
     </div>
-    </section> -->
+  </section>
 
-    <section class="desenvolvimento" id="desenvolvimento" data-aos="fade-up">
-        <div class="max-width">
-            <h2 class="title">Desenvolvimento</h2>
-            <div class="serv-content">
-                <div class="card1">
-                    <div class="box">
-                        <ion-icon class="html" name="logo-html5"></ion-icon>
-                        <div class="text">HTMl</div>
-                        <br>
-                        <p>
-                            Os desenvolvedores usam códigos HTML para projetar como um navegador vai exibir os elementos das páginas,
-                             como textos, hiperlinks e arquivos de mídia.
-                        </p>
-                    </div>
-                </div>
+  <!-- HOJE -->
+  <section id="hoje">
+    <div class="faixa duas">
+      <div>
+        <h2 class="titulo">O que faço hoje</h2>
+        <p class="intro">Na Lanlink, atuo no suporte de TI de um hospital, onde parar um sistema afeta o atendimento a pacientes.</p>
+        <ul class="lista-tarefas">
+          <li><strong>Suporte presencial e remoto</strong> com diagnóstico e resolução de incidentes de sistemas e infraestrutura.</li>
+          <li><strong>Sistema hospitalar MV</strong>: atendimento aos usuários, triagem e encaminhamento das demandas.</li>
+          <li><strong>Active Directory</strong>: usuários, permissões e políticas de grupo (GPO).</li>
+          <li><strong>Redes e servidores</strong>: manutenção de rede, VPN, Windows Server e Office 365.</li>
+          <li><strong>Automação</strong> de rotinas operacionais com Power Automate.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/infra.jpg" alt="Infraestrutura de rede em que trabalho no dia a dia" data-vazio="Foto da infraestrutura: img/infra.jpg">
+        <figcaption>Parte da infraestrutura de rede que mantenho no dia a dia.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-                <div class="card2">
-                    <div class="box">
-                        <ion-icon class="css" name="logo-css3"></ion-icon>
-                        <div class="text">CSS</div>
-                        <br>
-                        <p>
-                            CSS (linguagem Cascading Style Sheet)  é usado para estilizar elementos escritos em uma linguagem
-                             de marcação como HTML. O CSS separa o conteúdo da representação visual do site. Pense  na decoração da sua página. 
-                            
-                         </p>
-                    </div>
-                </div>
+  <!-- PROJETOS -->
+  <section class="projetos" id="projetos">
+    <div class="faixa">
+      <h2 class="titulo">Projetos</h2>
+      <p class="intro">Sistemas que construí para resolver problemas reais, no trabalho e na faculdade.</p>
 
-                <div class="card3">
-                    <div class="box">
-                        <ion-icon class="js" name="logo-javascript"></ion-icon>
-                        <div class="text">Javascript</div>
-                        <br>
-                        <p> 
-                            Esta que é uma das principais linguagens de programação oferece uma variedade muito grande de frameworks e aplicações para os mais diversos dispositivos. E, quem domina o Javascript, acaba se tornando um programador muito versátil.
-                        </p>
-                    </div>
-                </div>
-            </div>
+      <article class="destaque">
+        <div>
+          <h3>InventaTI</h3>
+          <span class="em-uso">Em uso no hospital</span>
+          <p>Sistema web de gestão de ativos do hospital, com o inventário de máquinas organizado por andar, local e coordenador. Desenvolvido com a equipe de TI, ele agiliza a conferência do inventário e o atendimento de chamados, porque o técnico encontra o equipamento e o histórico em um só lugar.</p>
+          <ul class="recursos">
+            <li>Painel com total de equipamentos, locais e andares, gráficos por andar, fabricante e versão do Office, filtros e exportação em PDF</li>
+            <li>Cadastro, edição e substituição de máquinas, mantendo andar, local e coordenador</li>
+            <li>Histórico de alterações com data, usuário e ação</li>
+            <li>Acesso restrito a técnicos e sincronização com a planilha na nuvem</li>
+          </ul>
+          <ul class="tecnologias" aria-label="Tecnologias">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Google Apps Script</li><li>Google Sheets</li><li>JSONBin</li>
+          </ul>
+          <a href="https://github.com/italowillian/inventati" target="_blank" rel="noopener">Ver o código no GitHub</a> <span class="nota">(sistema de uso interno do hospital)</span>
         </div>
-    </section>
+        <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Telas do InventaTI">
+          <div class="trilho-c" tabindex="0">
+            <figure class="slide"><img src="img/inventati-1.png" alt="InventaTI: painel com total de equipamentos, locais e andares e gráficos por andar, fabricante e Office" data-vazio="Print: img/inventati-1.png"><figcaption>Painel operacional com métricas do inventário</figcaption></figure>
+            <figure class="slide"><img src="img/inventati-2.png" alt="InventaTI: máquinas organizadas por andar e ala" data-vazio="Print: img/inventati-2.png"><figcaption>Máquinas organizadas por andar e ala</figcaption></figure>
+            <figure class="slide"><img src="img/inventati-3.png" alt="InventaTI: formulário de cadastro de nova máquina" data-vazio="Print: img/inventati-3.png"><figcaption>Cadastro de nova máquina</figcaption></figure>
+            <figure class="slide"><img src="img/inventati-4.png" alt="InventaTI: histórico de auditoria com data, usuário e ação" data-vazio="Print: img/inventati-4.png"><figcaption>Histórico de auditoria das alterações</figcaption></figure>
+          </div>
+          <div class="controles">
+            <button type="button" class="ant" aria-label="Imagem anterior">&#8249;</button>
+            <div class="pontos"></div>
+            <button type="button" class="prox" aria-label="Próxima imagem">&#8250;</button>
+          </div>
+        </div>
+      </article>
 
+      <div class="outros">
+        <article>
+          <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Telas do Saúde Mental+">
+          <div class="trilho-c" tabindex="0">
+            <figure class="slide"><img src="img/saude-1.png" alt="Saúde Mental+: Página inicial" data-vazio="Print: img/saude-1.png"><figcaption>Página inicial</figcaption></figure>
+            <figure class="slide"><img src="img/saude-2.png" alt="Saúde Mental+: Benefícios do cuidado com a saúde mental" data-vazio="Print: img/saude-2.png"><figcaption>Benefícios do cuidado com a saúde mental</figcaption></figure>
+            <figure class="slide"><img src="img/saude-3.png" alt="Saúde Mental+: Login e cadastro" data-vazio="Print: img/saude-3.png"><figcaption>Login e cadastro</figcaption></figure>
+            <figure class="slide"><img src="img/saude-4.png" alt="Saúde Mental+: Registro diário de humor" data-vazio="Print: img/saude-4.png"><figcaption>Registro diário de humor</figcaption></figure>
+            <figure class="slide"><img src="img/saude-5.png" alt="Saúde Mental+: Exercícios de respiração e meditação com filtros" data-vazio="Print: img/saude-5.png"><figcaption>Exercícios de respiração e meditação com filtros</figcaption></figure>
+            <figure class="slide"><img src="img/saude-6.png" alt="Saúde Mental+: Conteúdos sugeridos e favoritos" data-vazio="Print: img/saude-6.png"><figcaption>Conteúdos sugeridos e favoritos</figcaption></figure>
+          </div>
+          <div class="controles">
+            <button type="button" class="ant" aria-label="Imagem anterior">&#8249;</button>
+            <div class="pontos"></div>
+            <button type="button" class="prox" aria-label="Próxima imagem">&#8250;</button>
+          </div>
+        </div>
+          <h3>Saúde Mental+</h3>
+          <p>Plataforma web de cuidado preventivo da saúde mental, feita na PUC Minas. Tem login e cadastro, registro diário de humor com anotações, resumo do humor da semana, exercícios de respiração e meditação filtrados por tempo e objetivo, e conteúdos sugeridos que podem ser salvos como favoritos.</p>
+          <ul class="tecnologias" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+          <a href="https://italowillian.github.io/Saude_mental" target="_blank" rel="noopener">Ver o site</a>
+        </article>
+        <article>
+          <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Telas do Catálogo Fácil">
+          <div class="trilho-c" tabindex="0">
+            <figure class="slide"><img src="img/catalogo-1.png" alt="Catálogo Fácil: Tela inicial do app" data-vazio="Print: img/catalogo-1.png"><figcaption>Tela inicial do app</figcaption></figure>
+            <figure class="slide"><img src="img/catalogo-2.png" alt="Catálogo Fácil: Catálogo de itens" data-vazio="Print: img/catalogo-2.png"><figcaption>Catálogo de itens</figcaption></figure>
+          </div>
+          <div class="controles">
+            <button type="button" class="ant" aria-label="Imagem anterior">&#8249;</button>
+            <div class="pontos"></div>
+            <button type="button" class="prox" aria-label="Próxima imagem">&#8250;</button>
+          </div>
+        </div>
+          <h3>Catálogo Fácil</h3>
+          <p>Aplicativo mobile desenvolvido em equipe na PUC Minas, no projeto de desenvolvimento para dispositivos móveis de 2026.</p>
+          <ul class="tecnologias" aria-label="Tecnologias"><li>Mobile</li><li>Trabalho em equipe</li><li>Git</li></ul>
+          <span class="nota">Repositório privado da PUC Minas</span>
+        </article>
+        <article>
+          <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Telas do HemoAlerta">
+          <div class="trilho-c" tabindex="0">
+            <figure class="slide"><img src="img/hemo-1.png" alt="HemoAlerta: Estoque por tipo sanguíneo" data-vazio="Print: img/hemo-1.png"><figcaption>Estoque por tipo sanguíneo</figcaption></figure>
+            <figure class="slide"><img src="img/hemo-2.png" alt="HemoAlerta: Tela mobile de relatórios" data-vazio="Print: img/hemo-2.png"><figcaption>Tela mobile de relatórios</figcaption></figure>
+          </div>
+          <div class="controles">
+            <button type="button" class="ant" aria-label="Imagem anterior">&#8249;</button>
+            <div class="pontos"></div>
+            <button type="button" class="prox" aria-label="Próxima imagem">&#8250;</button>
+          </div>
+        </div>
+          <h3>HemoAlerta</h3>
+          <p>Sistema de controle de estoque de sangue para hemocentros, desenvolvido em equipe na PUC Minas no projeto de infraestrutura de 2026. Sou responsável pelos requisitos dos relatórios, incluindo a tela mobile de relatórios.</p>
+          <ul class="tecnologias" aria-label="Tecnologias"><li>Requisitos</li><li>Relatórios</li><li>Mobile</li><li>Infraestrutura</li></ul>
+          <span class="nota">Repositório privado da PUC Minas</span>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <!-- Rodape -->
+  <!-- MONTANHA -->
+  <section class="montanha" id="montanha">
+    <div class="faixa duas">
+      <div class="foto-dupla">
+        <figure>
+          <img src="img/montanha.jpg" alt="Italo de costas, fardado, olhando a paisagem do alto da serra durante treinamento" data-vazio="Foto da montanha: img/montanha.jpg">
+          <figcaption>Treinamento de Operações de Montanha, Exército Brasileiro.</figcaption>
+        </figure>
+        <img class="detalhe" src="img/montanha-2.jpg" alt="Italo agachado no alto da serra, com o distintivo de montanha no braço" data-vazio="img/montanha-2.jpg">
+      </div>
+      <div>
+        <h2 class="titulo">O que a montanha ensinou</h2>
+        <p class="citacao">Manter a calma quando a situação aperta e resolver em equipe. É o mesmo que um incidente crítico pede.</p>
+        <dl class="fatos">
+          <div><dt>Honra ao Mérito</dt><dd>Condecoração por conduta exemplar e destaque operacional.</dd></div>
+          <div><dt>Operações de Montanha</dt><dd>Curso de formação concluído, com treino de autogestão e controle de riscos em cenários adversos.</dd></div>
+          <div><dt>Trabalho em equipe</dt><dd>Comunicação clara, cumprimento de processos e decisões rápidas sob pressão.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-    <footer class="rodape">
-        <a class="github" href="https://www.linkedin.com/in/italo-willian-414795224/"><ion-icon name="logo-github"></ion-icon></a>
-        <a class="linked" href="https://github.com/italowillian?tab=repositories"><ion-icon name="logo-linkedin"></ion-icon></a>
-        <a class="emailico" href="mailto:italowillian814@gmail.com "><ion-icon name="mail-outline"></ion-icon></a>
-        <a class="email" href="mailto:italowillian814@gmail.com ">italowillian814@gmail.com</a>
-        <ion-icon class="phone" name="call-outline"></ion-icon>
-        <p>(31) 9969-1872</p>
-    </footer>
+  <!-- COMPETÊNCIAS E FORMAÇÃO -->
+  <section class="base" id="base">
+    <div class="faixa">
+      <h2 class="titulo">Competências</h2>
+      <p class="intro">O que uso no trabalho e o que venho aprofundando na faculdade.</p>
+      <div class="tres">
+        <div>
+          <h3>Infraestrutura e suporte</h3>
+          <ul><li>Active Directory e GPO</li><li>Redes e VPN</li><li>Windows Server</li><li>Office 365</li><li>Sistema hospitalar MV</li><li>Power Automate</li></ul>
+        </div>
+        <div>
+          <h3>Desenvolvimento</h3>
+          <ul><li>C# e .NET</li><li>ASP.NET MVC</li><li>JavaScript, HTML e CSS</li><li>Python</li><li>Java</li><li>Google Apps Script</li></ul>
+        </div>
+        <div>
+          <h3>Dados e ferramentas</h3>
+          <ul><li>SQL e MySQL</li><li>Google Sheets e Excel</li><li>Git e GitHub</li><li>Inglês intermediário</li></ul>
+        </div>
+      </div>
 
+      <div class="formacao">
+        <div>
+          <h3>Formação</h3>
+          <div class="item-form"><strong>Tecnólogo em Análise e Desenvolvimento de Sistemas</strong><span>PUC Minas, 2025 a 2027 (cursando)</span></div>
+          <div class="item-form"><strong>Técnico em Desenvolvimento de Sistemas</strong><span>SENAI CTTI, 2021 a 2023</span></div>
+        </div>
+        <div>
+          <h3>Cursos e certificações</h3>
+          <div class="item-form"><strong>Análise de Dados do Google</strong><span>Coursera, 2026: Foundations, Ask Questions, Prepare Data for Exploration e Process Data from Dirty to Clean</span></div>
+          <div class="item-form"><strong>Programação Web</strong><span>CEFET-MG, 2021</span></div>
+          <div class="item-form"><strong>Inglês intermediário</strong><span>Wizard Idiomas, 2024</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="faixa">
+      <h2 class="titulo">Vamos conversar sobre a sua vaga?</h2>
+      <p class="intro">Estou em Belo Horizonte e aberto a vagas presenciais, híbridas ou remotas de analista de sistemas, analista de suporte e desenvolvedor júnior.</p>
+      <div class="canais">
+        <a class="botao cheio" href="mailto:italowillian814@gmail.com">Enviar e-mail</a>
+        <a class="botao vazado" href="https://www.linkedin.com/in/italo-willian-414795224/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="botao vazado" href="https://github.com/italowillian" target="_blank" rel="noopener">GitHub</a>
+        <a class="botao vazado" href="Curriculo_Italo_Resende.pdf" download>Baixar currículo</a>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer>
+  <div class="faixa">Italo Willian Marques Resende, Belo Horizonte, MG.</div>
+</footer>
 
-    <!--Icons-->
-    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script>
+  // Fotos que ainda não foram enviadas viram um aviso com o nome do arquivo esperado.
+  document.querySelectorAll("img[data-vazio]").forEach(function (img) {
+    function trocar() {
+      var aviso = document.createElement("div");
+      aviso.className = "vazio";
+      aviso.setAttribute("role", "img");
+      aviso.setAttribute("aria-label", img.alt);
+      aviso.textContent = img.dataset.vazio;
+      img.replaceWith(aviso);
+    }
+    if (img.complete && img.naturalWidth === 0) trocar();
+    else img.addEventListener("error", trocar);
+  });
 
-    <!--Animação com Scroll-->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="script.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      AOS.init({
-        duration: 2000
-      });
-    </script>
-
-    <!--Carrossel-->
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-
-    <script>
-        var swiper = new Swiper(" .mySwiper", {
-            slidesPerView:3,
-            spaceBetween:30,
-            slidesPerGroup:3,
-            loop:true,
-            loopFillGroupWhiteBlank:true,
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-
+  // Curvas de nível da abertura: anéis irregulares em volta de dois "picos".
+  (function () {
+    var svg = document.getElementById("relevo");
+    var w = 1400, h = 800;
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    var picos = [
+      { x: 1080, y: 230, aneis: 11, passo: 38, semente: 1.7 },
+      { x: 180, y: 760, aneis: 8, passo: 44, semente: 4.1 }
+    ];
+    var ns = "http://www.w3.org/2000/svg";
+    picos.forEach(function (p) {
+      for (var i = 1; i <= p.aneis; i++) {
+        var r = i * p.passo, pts = [], n = 90;
+        for (var k = 0; k <= n; k++) {
+          var a = (k / n) * Math.PI * 2;
+          var ruido = Math.sin(a * 3 + p.semente + i * .35) * .12
+                    + Math.sin(a * 5 - p.semente * 2 + i * .2) * .06
+                    + Math.cos(a * 2 + i * .5) * .08;
+          var rr = r * (1 + ruido);
+          pts.push([p.x + Math.cos(a) * rr * 1.25, p.y + Math.sin(a) * rr * .85]);
         }
-        )
-    </script>
+        var d = "M" + pts.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join(" L") + " Z";
+        var path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        if (i % 5 === 0) path.setAttribute("class", "mestra");
+        svg.appendChild(path);
+        var len = Math.ceil(path.getTotalLength());
+        path.style.setProperty("--len", len);
+        path.style.setProperty("--atraso", (i * 0.09) + "s");
+      }
+    });
+  })();
+
+  // ---------- movimento e interação (v2) ----------
+  (function () {
+    var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var topo = document.querySelector(".topo");
+    var links = Array.prototype.slice.call(document.querySelectorAll(".menu a"));
+    var secoes = ["inicio", "trajetoria", "hoje", "projetos", "montanha", "base", "contato"]
+      .map(function (id) { return document.getElementById(id); });
+    var nomes = { inicio: "Início", trajetoria: "Trajetória", hoje: "Hoje", projetos: "Projetos",
+                  montanha: "Exército", base: "Competências", contato: "Contato" };
+    var rotulo = document.getElementById("alt-rotulo");
+    var preenchido = document.getElementById("alt-preenchido");
+    var ponto = document.getElementById("alt-ponto");
+    var subida = document.querySelector(".subida");
+    var progresso = subida.querySelector(".progresso");
+    var marcos = Array.prototype.slice.call(subida.querySelectorAll("li"));
+
+    function atualizar() {
+      var y = window.scrollY, alto = document.documentElement.scrollHeight - innerHeight;
+      topo.classList.toggle("rolou", y > 8);
+
+      // altímetro
+      var frac = alto > 0 ? Math.min(1, y / alto) : 0;
+      preenchido.style.height = (frac * 100) + "%";
+      ponto.style.bottom = (frac * 100) + "%";
+
+      // seção atual
+      var atual = secoes[0];
+      secoes.forEach(function (sec) { if (sec.getBoundingClientRect().top < innerHeight * .4) atual = sec; });
+      if (rotulo.textContent !== nomes[atual.id]) rotulo.textContent = nomes[atual.id];
+      links.forEach(function (a) { a.classList.toggle("ativo", a.getAttribute("href") === "#" + atual.id); });
+
+      // trilha da trajetória
+      var r = subida.getBoundingClientRect();
+      var linha = innerHeight * .6 - r.top;
+      var total = r.height - 16;
+      var h = Math.max(0, Math.min(total, linha));
+      progresso.style.height = h + "px";
+      marcos.forEach(function (li) {
+        li.classList.toggle("alcancado", li.offsetTop + 8 <= h);
+      });
+    }
+
+    var pendente = false;
+    window.addEventListener("scroll", function () {
+      if (!pendente) { pendente = true; requestAnimationFrame(function () { atualizar(); pendente = false; }); }
+    }, { passive: true });
+    window.addEventListener("resize", atualizar);
+    atualizar();
+
+    // relevo acompanha o mouse de leve
+    if (!reduzir && matchMedia("(pointer: fine)").matches) {
+      var relevo = document.getElementById("relevo");
+      var abertura = document.querySelector(".abertura");
+      abertura.addEventListener("mousemove", function (e) {
+        var dx = (e.clientX / innerWidth - .5) * -18, dy = (e.clientY / innerHeight - .5) * -12;
+        relevo.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.03)";
+      });
+      abertura.addEventListener("mouseleave", function () { relevo.style.transform = ""; });
+    }
+  })();
+
+  // ---------- carrosséis dos projetos ----------
+  document.querySelectorAll(".carrossel").forEach(function (c) {
+    var trilho = c.querySelector(".trilho-c");
+    var slides = c.querySelectorAll(".slide");
+    var pontos = c.querySelector(".pontos");
+    var ant = c.querySelector(".ant"), prox = c.querySelector(".prox");
+    var botoes = [];
+    slides.forEach(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ir para a imagem " + (i + 1) + " de " + slides.length);
+      b.addEventListener("click", function () { ir(i); });
+      pontos.appendChild(b); botoes.push(b);
+    });
+    function atual() { return Math.round(trilho.scrollLeft / trilho.clientWidth); }
+    function ir(i) { trilho.scrollTo({ left: i * trilho.clientWidth }); }
+    function marcar() {
+      var i = atual();
+      botoes.forEach(function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+      ant.disabled = i === 0; prox.disabled = i === slides.length - 1;
+    }
+    ant.addEventListener("click", function () { ir(Math.max(0, atual() - 1)); });
+    prox.addEventListener("click", function () { ir(Math.min(slides.length - 1, atual() + 1)); });
+    trilho.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); prox.click(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); ant.click(); }
+    });
+    var t; trilho.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(marcar, 60); }, { passive: true });
+    window.addEventListener("resize", marcar);
+    if (slides.length < 2) c.querySelector(".controles").hidden = true;
+    marcar();
+  });
+</script>
 </body>
 </html>
